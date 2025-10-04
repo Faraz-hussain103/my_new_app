@@ -1,4 +1,7 @@
 import 'package:appfusion/wishlistpage.dart';
+import 'package:appfusion/home_page3.dart';
+import 'package:appfusion/cart_page.dart';
+import 'package:appfusion/notification_page2.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -145,7 +148,7 @@ class CartPage2 extends StatelessWidget {
                     ),
                     alignment: Alignment.center,
                     child: Image.asset(
-                      'assets/logo44.png', // This is the asset added inside the container
+                      'assets/logo44.png',
                       height: 30,
                       width: 30,
                       fit: BoxFit.contain,
@@ -163,7 +166,7 @@ class CartPage2 extends StatelessWidget {
                     ),
                   ),
                   Image.asset(
-                    'assets/logo43.png', // Optional trailing image
+                    'assets/logo43.png',
                     height: 24,
                     width: 24,
                     color: Color(0xff2750E1),
@@ -177,9 +180,14 @@ class CartPage2 extends StatelessWidget {
               children: [
                 _buildPaymentRowWithoutImage('PayPal', 'assets/logo46.png'),
                 _buildPaymentRowWithoutImage('Apple Pay', 'assets/logo45.png'),
-                _buildPaymentRowWithoutImage('Other Payment Methods','assets/logo62.png'),
+                _buildPaymentRowWithoutImage(
+                  'Other Payment Methods',
+                  'assets/logo62.png',
+                ),
               ],
             ),
+
+            // Card Name Input
             Padding(
               padding: EdgeInsets.only(top: 10, left: 25, right: 16),
               child: Align(
@@ -218,6 +226,8 @@ class CartPage2 extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Shipping Address
             Padding(
               padding: EdgeInsets.only(top: 10, left: 25, right: 16),
               child: Align(
@@ -233,8 +243,6 @@ class CartPage2 extends StatelessWidget {
                 ),
               ),
             ),
-
-            // Shipping Address Box
             Padding(
               padding: const EdgeInsets.only(left: 25, right: 25, top: 0),
               child: Container(
@@ -285,6 +293,8 @@ class CartPage2 extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Total Payment
             Padding(
               padding: EdgeInsets.only(top: 10, left: 27, right: 16),
               child: Align(
@@ -301,7 +311,6 @@ class CartPage2 extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-
                     Text(
                       '\$600',
                       style: TextStyle(
@@ -315,7 +324,9 @@ class CartPage2 extends StatelessWidget {
                 ),
               ),
             ),
-             SizedBox(height: 10),
+
+            // Proceed to Checkout Button
+            SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(top: 0),
               child: SizedBox(
@@ -328,9 +339,8 @@ class CartPage2 extends StatelessWidget {
                       MaterialPageRoute(builder: (context) => Wishlistpage()),
                     );
                   },
-
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xff2750E1), // Button color
+                    backgroundColor: Color(0xff2750E1),
                     padding: EdgeInsets.symmetric(horizontal: 28, vertical: 10),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18),
@@ -348,19 +358,64 @@ class CartPage2 extends StatelessWidget {
                 ),
               ),
             ),
-          
+
+            // Bottom Navigation
             Padding(
               padding: EdgeInsets.only(top: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  FaIcon(FontAwesomeIcons.home, color: Color(0xff2750E1)),
-                  FaIcon(
-                    FontAwesomeIcons.cartShopping,
-                    color: Color(0xff2750E1),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomePage3()),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.home,
+                      color: Color(0xff2750E1),
+                    ),
                   ),
-                  FaIcon(FontAwesomeIcons.bell,color: Color(0xff2750E1),),
-                  FaIcon(FontAwesomeIcons.user,color: Color(0xff2750E1),),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => CartPage()),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.cartShopping,
+                      color: Color(0xff2750E1),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Notificationpage2(),
+                        ),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.bell,
+                      color: Color(0xff2750E1),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      // Replace with ProfilePage later
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomePage3()),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.user,
+                      color: Color(0xff2750E1),
+                    ),
+                  ),
                 ],
               ),
             ),

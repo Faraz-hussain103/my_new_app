@@ -1,45 +1,358 @@
+// import 'package:appfusion/cart_page.dart';
+// import 'package:flutter/material.dart';
+
+// class HomePage2 extends StatelessWidget {
+//   const HomePage2({super.key});
+
+//   Widget buildAvatarWithLabel(String imagePath, String label) {
+//     return Column(
+//       children: [
+//         CircleAvatar(radius: 42, backgroundImage: AssetImage(imagePath)),
+//         SizedBox(height: 6),
+//         Text(label, style: TextStyle(fontSize: 14, color: Color(0xff212121))),
+//       ],
+//     );
+//   }
+//    Widget buildImageContainer(BuildContext context, String imagePath) {
+//   double containerSize = MediaQuery.of(context).size.width * 0.45; // around 22% of screen width
+
+//   return Container(
+//     height: containerSize,
+//     width: containerSize,
+//     decoration: BoxDecoration(
+//       color: Colors.white,
+//       borderRadius: BorderRadius.circular(12),
+//       boxShadow: [
+//         BoxShadow(
+//           color: Colors.black26,
+//           blurRadius: 4,
+//           offset: Offset(2, 2),
+//         ),
+//       ],
+//     ),
+//     child: ClipRRect(
+//       borderRadius: BorderRadius.circular(12),
+//       child: Image.asset(
+//         imagePath,
+//         fit: BoxFit.cover,
+//       ),
+//     ),
+//   );
+  
+//    }
+//   @override
+//   Widget build(BuildContext context) {
+//     return SafeArea(
+//       child: Scaffold(
+//         backgroundColor: Colors.white,
+//         body: SingleChildScrollView(
+//           child: Column(
+//             children: [
+//               Stack(
+//                 children: [
+//                   Image.asset('assets/logo7.png'),
+//                   Positioned(
+//                     top: 30,
+//                     left: 20,
+//                     right: 90,
+//                     child: Container(
+//                       height: 45,
+//                       padding: EdgeInsets.symmetric(horizontal: 12),
+//                       decoration: BoxDecoration(
+//                         color: Colors.white,
+//                         borderRadius: BorderRadius.circular(10),
+//                         boxShadow: [
+//                           BoxShadow(
+//                             color: Colors.black12,
+//                             blurRadius: 4,
+//                             offset: Offset(0, 2),
+//                           ),
+//                         ],
+//                       ),
+//                       child: TextFormField(
+//                         decoration: InputDecoration(
+//                           hintText: 'Search for products',
+//                           border: InputBorder.none,
+//                           icon: Icon(Icons.search, color: Colors.grey),
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                   Positioned(
+//                     top: 30,
+//                     right: 5,
+//                     child: Row(
+//                       children: [
+//                         Image.asset('assets/vector.png', height: 40, width: 40),
+//                         SizedBox(width: 0),
+//                         Image.asset('assets/logo8.png', height: 40, width: 40),
+//                       ],
+//                     ),
+//                   ),
+//                 ],
+//               ),
+
+//               SizedBox(height: 10),
+
+//               Container(
+//                 height: 140,
+//                 width: double.infinity,
+//                 decoration: BoxDecoration(
+//                   color: Colors.white,
+//                   borderRadius: BorderRadius.circular(10),
+//                   image: DecorationImage(
+//                     image: AssetImage('assets/logo10.png'),
+//                     fit: BoxFit.fitHeight,
+//                   ),
+//                 ),
+//               ),
+
+//               Padding(
+//                 padding: const EdgeInsets.only(left: 16, right: 16, top: 16),
+//                 child: Row(
+//                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                   children: [
+//                     Text(
+//                       'Categories',
+//                       style: TextStyle(
+//                         fontSize: 25,
+//                         fontFamily: 'Roboto',
+//                         color: Color(0xff212121),
+//                         fontWeight: FontWeight.bold,
+//                       ),
+//                     ),
+//                     GestureDetector(
+//                       onTap: () {
+//                         Navigator.push(
+//                           context, MaterialPageRoute(builder: (context) => CartPage(),));
+//                       },
+//                       child: Container(
+//                         height: 30,
+//                         width: 90,
+//                         decoration: BoxDecoration(
+//                           color: Colors.white,
+//                           borderRadius: BorderRadius.circular(20),
+//                           border: Border.all(color: Color(0xff2750E1)),
+//                         ),
+//                         child: Center(
+//                           child: Text(
+//                             'View All',
+//                             style: TextStyle(color: Color(0xff2750E1)),
+//                           ),
+//                         ),
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+
+//               Padding(
+//                 padding: EdgeInsets.only(left: 16, top: 6),
+//                 child: Align(
+//                   alignment: Alignment.centerLeft,
+//                   child: Text(
+//                     'Based on your Interests',
+//                     style: TextStyle(color: Color(0xff747474)),
+//                   ),
+//                 ),
+//               ),
+
+//               Padding(
+//                 padding: EdgeInsets.only(left: 16, top: 10),
+//                 child: SingleChildScrollView(
+//                   scrollDirection: Axis.horizontal,
+//                   child: Row(
+//                     children: [
+//                       buildAvatarWithLabel('assets/logo20.png', 'Electronics'),
+//                       buildAvatarWithLabel('assets/logo21.png', 'Grocery'),
+//                       buildAvatarWithLabel('assets/logo22.png', 'Cloths'),
+//                       buildAvatarWithLabel('assets/logo23.png', 'Perfume'),
+//                     ],
+//                   ),
+//                 ),
+//               ),
+
+//               Padding(
+//                 padding: EdgeInsets.only(left: 16, top: 10),
+//                 child: Row(
+//                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//                   children: [
+//                     buildAvatarWithLabel('assets/logo24.png', 'Shoes'),
+//                     buildAvatarWithLabel('assets/logo25.png', 'Watches'),
+//                     buildAvatarWithLabel('assets/logo26.png', 'Bags'),
+//                     buildAvatarWithLabel('assets/logo27.png', 'Glasses'),
+//                   ],
+//                 ),
+//               ),
+
+//               SizedBox(height: 5),
+
+//               Padding(
+//                 padding: EdgeInsets.only(top: 10),
+//                 child: Container(
+//                   height: 150,
+//                   width: 330,
+//                   decoration: BoxDecoration(
+//                     color: Colors.white,
+//                     borderRadius: BorderRadius.circular(10),
+//                     border: Border.all(color: Color(0xff2750E1)),
+//                     image: DecorationImage(
+//                       image: AssetImage('assets/logo16.png'),
+//                       fit: BoxFit.cover,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+                   
+//                    Padding(padding: EdgeInsets.only(top: 16,left: 10),
+
+//                    child: Stack(
+//                     children: [
+//                       Image.asset('assets/logo32.png',
+//                       fit: BoxFit.cover,
+//                       ),
+//                       Positioned(
+//                         top: 305,
+//                         left: 5,
+//                         child: Row(
+//                           children: [
+//                              buildImageContainer(context, 'assets/logo30.png'),
+//                             SizedBox(width: 10),
+//                              buildImageContainer(context, 'assets/logo31.png'),
+//                           ],
+//                         ),
+//                         ),
+                    
+//                             Positioned(
+//                       top: 305 + 233,
+//                       left: 5,
+//                       child: Row(
+//                         children: [
+//                           buildImageContainer(context, 'assets/logo33.png'),
+//                           SizedBox(width: 10),
+//                           buildImageContainer(context, 'assets/logo34.png'),
+//                         ],
+//                       ),
+//                     ),
+//                       Positioned(
+//                         top: 305+233+233,
+//                         child: Row(
+//                         children: [
+//                           buildImageContainer(context, 'assets/logo38.png'),
+//                            SizedBox(width: 10),
+//                           buildImageContainer(context, 'assets/logo36.png'),
+//                         ],
+//                       )
+//                       ),
+//                       Positioned(
+//                         top: 305+233+233+233,
+//                         child: Row(
+//                           children: [
+//                             buildImageContainer(context, 'assets/logo35.png'),
+//                            SizedBox(width: 10),
+//                           buildImageContainer(context, 'assets/logo37.png'),
+//                           ],
+//                         )
+//                         )
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+          
+      
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import 'package:appfusion/cart_page.dart';
 import 'package:flutter/material.dart';
 
 class HomePage2 extends StatelessWidget {
   const HomePage2({super.key});
 
-  Widget buildAvatarWithLabel(String imagePath, String label) {
+  // Avatar with label widget
+  Widget buildAvatarWithLabel(String imagePath, String label, BuildContext context) {
     return Column(
       children: [
-        CircleAvatar(radius: 42, backgroundImage: AssetImage(imagePath)),
+        GestureDetector(
+          onTap: () {
+            // You can add navigation here if needed
+          },
+          child: CircleAvatar(radius: 42, backgroundImage: AssetImage(imagePath)),
+        ),
         SizedBox(height: 6),
         Text(label, style: TextStyle(fontSize: 14, color: Color(0xff212121))),
       ],
     );
   }
-   Widget buildImageContainer(BuildContext context, String imagePath) {
-  double containerSize = MediaQuery.of(context).size.width * 0.45; // around 22% of screen width
 
-  return Container(
-    height: containerSize,
-    width: containerSize,
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black26,
-          blurRadius: 4,
-          offset: Offset(2, 2),
+  // Image container widget
+  Widget buildImageContainer(BuildContext context, String imagePath) {
+    double containerSize = MediaQuery.of(context).size.width * 0.45;
+
+    return GestureDetector(
+      onTap: () {
+        // You can add navigation here if needed
+      },
+      child: Container(
+        height: containerSize,
+        width: containerSize,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black26,
+              blurRadius: 4,
+              offset: Offset(2, 2),
+            ),
+          ],
         ),
-      ],
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: Image.asset(
-        imagePath,
-        fit: BoxFit.cover,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Image.asset(
+            imagePath,
+            fit: BoxFit.cover,
+          ),
+        ),
       ),
-    ),
-  );
-  
-   }
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -48,6 +361,7 @@ class HomePage2 extends StatelessWidget {
         body: SingleChildScrollView(
           child: Column(
             children: [
+              // Top Stack with background image, search bar, and logo row
               Stack(
                 children: [
                   Image.asset('assets/logo7.png'),
@@ -94,6 +408,7 @@ class HomePage2 extends StatelessWidget {
 
               SizedBox(height: 10),
 
+              // Banner container
               Container(
                 height: 140,
                 width: double.infinity,
@@ -107,6 +422,7 @@ class HomePage2 extends StatelessWidget {
                 ),
               ),
 
+              // Categories Row with View All
               Padding(
                 padding: const EdgeInsets.only(left: 16, right: 16, top: 16),
                 child: Row(
@@ -123,8 +439,11 @@ class HomePage2 extends StatelessWidget {
                     ),
                     GestureDetector(
                       onTap: () {
+                        // Navigate to CartPage when clicking "View All"
                         Navigator.push(
-                          context, MaterialPageRoute(builder: (context) => CartPage(),));
+                          context,
+                          MaterialPageRoute(builder: (context) => const CartPage()),
+                        );
                       },
                       child: Container(
                         height: 30,
@@ -146,6 +465,7 @@ class HomePage2 extends StatelessWidget {
                 ),
               ),
 
+              // Subtitle
               Padding(
                 padding: EdgeInsets.only(left: 16, top: 6),
                 child: Align(
@@ -157,36 +477,39 @@ class HomePage2 extends StatelessWidget {
                 ),
               ),
 
+              // First row of avatars
               Padding(
                 padding: EdgeInsets.only(left: 16, top: 10),
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
-                      buildAvatarWithLabel('assets/logo20.png', 'Electronics'),
-                      buildAvatarWithLabel('assets/logo21.png', 'Grocery'),
-                      buildAvatarWithLabel('assets/logo22.png', 'Cloths'),
-                      buildAvatarWithLabel('assets/logo23.png', 'Perfume'),
+                      buildAvatarWithLabel('assets/logo20.png', 'Electronics', context),
+                      buildAvatarWithLabel('assets/logo21.png', 'Grocery', context),
+                      buildAvatarWithLabel('assets/logo22.png', 'Cloths', context),
+                      buildAvatarWithLabel('assets/logo23.png', 'Perfume', context),
                     ],
                   ),
                 ),
               ),
 
+              // Second row of avatars
               Padding(
-                padding: EdgeInsets.only(left: 16, top: 10),
+                padding: EdgeInsets.only(left: 16, top: 10, right: 16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    buildAvatarWithLabel('assets/logo24.png', 'Shoes'),
-                    buildAvatarWithLabel('assets/logo25.png', 'Watches'),
-                    buildAvatarWithLabel('assets/logo26.png', 'Bags'),
-                    buildAvatarWithLabel('assets/logo27.png', 'Glasses'),
+                    buildAvatarWithLabel('assets/logo24.png', 'Shoes', context),
+                    buildAvatarWithLabel('assets/logo25.png', 'Watches', context),
+                    buildAvatarWithLabel('assets/logo26.png', 'Bags', context),
+                    buildAvatarWithLabel('assets/logo27.png', 'Glasses', context),
                   ],
                 ),
               ),
 
               SizedBox(height: 5),
 
+              // Featured product container
               Padding(
                 padding: EdgeInsets.only(top: 10),
                 child: Container(
@@ -203,27 +526,25 @@ class HomePage2 extends StatelessWidget {
                   ),
                 ),
               ),
-                   
-                   Padding(padding: EdgeInsets.only(top: 16,left: 10),
 
-                   child: Stack(
-                    children: [
-                      Image.asset('assets/logo32.png',
-                      fit: BoxFit.cover,
+              // Grid of product images using Stack
+              Padding(
+                padding: EdgeInsets.only(top: 16, left: 10),
+                child: Stack(
+                  children: [
+                    Image.asset('assets/logo32.png', fit: BoxFit.cover),
+                    Positioned(
+                      top: 305,
+                      left: 5,
+                      child: Row(
+                        children: [
+                          buildImageContainer(context, 'assets/logo30.png'),
+                          SizedBox(width: 10),
+                          buildImageContainer(context, 'assets/logo31.png'),
+                        ],
                       ),
-                      Positioned(
-                        top: 305,
-                        left: 5,
-                        child: Row(
-                          children: [
-                             buildImageContainer(context, 'assets/logo30.png'),
-                            SizedBox(width: 10),
-                             buildImageContainer(context, 'assets/logo31.png'),
-                          ],
-                        ),
-                        ),
-                    
-                            Positioned(
+                    ),
+                    Positioned(
                       top: 305 + 233,
                       left: 5,
                       child: Row(
@@ -234,26 +555,26 @@ class HomePage2 extends StatelessWidget {
                         ],
                       ),
                     ),
-                      Positioned(
-                        top: 305+233+233,
-                        child: Row(
+                    Positioned(
+                      top: 305 + 233 + 233,
+                      child: Row(
                         children: [
                           buildImageContainer(context, 'assets/logo38.png'),
-                           SizedBox(width: 10),
+                          SizedBox(width: 10),
                           buildImageContainer(context, 'assets/logo36.png'),
                         ],
-                      )
                       ),
-                      Positioned(
-                        top: 305+233+233+233,
-                        child: Row(
-                          children: [
-                            buildImageContainer(context, 'assets/logo35.png'),
-                           SizedBox(width: 10),
+                    ),
+                    Positioned(
+                      top: 305 + 233 + 233 + 233,
+                      child: Row(
+                        children: [
+                          buildImageContainer(context, 'assets/logo35.png'),
+                          SizedBox(width: 10),
                           buildImageContainer(context, 'assets/logo37.png'),
-                          ],
-                        )
-                        )
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -265,6 +586,22 @@ class HomePage2 extends StatelessWidget {
   }
 }
 
-          
-      
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -2,6 +2,8 @@ import 'package:appfusion/cart_page2.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'home_page3.dart';
+import 'notification_page2.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -90,7 +92,6 @@ class CartPage extends StatelessWidget {
                         padding: EdgeInsets.only(left: 16),
                         child: GestureDetector(
                           onTap: () => Navigator.pop(context),
-
                           child: Icon(
                             Icons.arrow_back,
                             size: 30,
@@ -314,7 +315,8 @@ class CartPage extends StatelessWidget {
                 ),
               ),
             ),
-            
+
+            // Proceed To Checkout Button
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: SizedBox(
@@ -324,12 +326,13 @@ class CartPage extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => CartPage2()),
+                      MaterialPageRoute(
+                        builder: (context) => const CartPage2(),
+                      ),
                     );
                   },
-
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xff2750E1), // Button color
+                    backgroundColor: Color(0xff2750E1),
                     padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18),
@@ -342,18 +345,70 @@ class CartPage extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Bottom Navigation
             Padding(
               padding: EdgeInsets.only(top: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  FaIcon(FontAwesomeIcons.home, color: Color(0xff2750E1)),
-                  FaIcon(
-                    FontAwesomeIcons.cartShopping,
-                    color: Color(0xff2750E1),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const CartPage(),
+                        ),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.cartShopping,
+                      color: Color(0xff2750E1),
+                    ),
                   ),
-                  FaIcon(FontAwesomeIcons.bell,color: Color(0xff2750E1),),
-                 FaIcon(FontAwesomeIcons.user,color: Color(0xff2750E1),),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomePage3(),
+                        ),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.home,
+                      color: Color(0xff2750E1),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Notificationpage2(),
+                        ),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.bell,
+                      color: Color(0xff2750E1),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      // Temporarily navigate to Home
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomePage3(),
+                        ),
+                      );
+                    },
+                    child: FaIcon(
+                      FontAwesomeIcons.user,
+                      color: Color(0xff2750E1),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -364,7 +419,7 @@ class CartPage extends StatelessWidget {
   }
 }
 
-// ✅ BulletText widget (aligned text and price)
+// ✅ BulletText widget
 class BulletText extends StatelessWidget {
   final String label;
   final String amount;
